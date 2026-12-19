@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, Order } from "../../typings/utility.ts";
 import type {
   RequestAddUnsortedForm,
@@ -10,9 +13,6 @@ import type {
   ResponseGetUnsortedSummary,
   ResponseLinkUnsorted,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class UnsortedApi extends Endpoint {
   /** Метод позволяет получить список неразобранного в аккаунте. */
@@ -52,10 +52,13 @@ export class UnsortedApi extends Endpoint {
   }
 
   /** Метод позволяет принимать неразобранное. */
-  acceptUnsortedByUid(uid: string, params?: {
-    user_id?: number;
-    status_id?: number;
-  }): Promise<ResponseAcceptUnsorted> {
+  acceptUnsortedByUid(
+    uid: string,
+    params?: {
+      user_id?: number;
+      status_id?: number;
+    },
+  ): Promise<ResponseAcceptUnsorted> {
     return this.rest.post<ResponseAcceptUnsorted>({
       url: `/api/v4/leads/unsorted/${uid}/accept`,
       payload: params,
@@ -63,9 +66,12 @@ export class UnsortedApi extends Endpoint {
   }
 
   /** Метод позволяет отклонить неразобранное. */
-  declineUnsortedByUid(uid: string, params?: {
-    user_id?: number;
-  }): Promise<ResponseDeclineUnsorted> {
+  declineUnsortedByUid(
+    uid: string,
+    params?: {
+      user_id?: number;
+    },
+  ): Promise<ResponseDeclineUnsorted> {
     return this.rest.delete<ResponseDeclineUnsorted>({
       url: `/api/v4/leads/unsorted/${uid}/decline`,
       payload: params,
@@ -73,16 +79,19 @@ export class UnsortedApi extends Endpoint {
   }
 
   /** Метод позволяет принимать неразобранное. */
-  linkUnsortedByUid(uid: string, params?: {
-    user_id?: number;
-    link: {
-      entity_id: number;
-      entity_type: string;
-      metadata?: {
-        contact_id: number;
+  linkUnsortedByUid(
+    uid: string,
+    params?: {
+      user_id?: number;
+      link: {
+        entity_id: number;
+        entity_type: string;
+        metadata?: {
+          contact_id: number;
+        };
       };
-    };
-  }): Promise<ResponseLinkUnsorted> {
+    },
+  ): Promise<ResponseLinkUnsorted> {
     return this.rest.post<ResponseLinkUnsorted>({
       url: `/api/v4/leads/unsorted/${uid}/link`,
       payload: params,

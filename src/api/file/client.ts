@@ -1,3 +1,7 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { RestClient } from "../../core/rest-client.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type {
   RequestCreateSession,
   RequestDeleteFile,
@@ -16,13 +20,12 @@ import type {
   ResponseUploadFileChunk,
   ResponseUploadFileLastChunk,
 } from "./types.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { RestClient } from "../../core/rest-client.ts";
 
 export class FileApi extends Endpoint {
-  constructor(rest: RestClient, private drive_url: string) {
+  constructor(
+    rest: RestClient,
+    private drive_url: string,
+  ) {
     super(rest);
   }
 

@@ -1,3 +1,5 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestActivateUser,
@@ -12,8 +14,6 @@ import type {
   ResponseGetUsers,
   ResponseUpdateRole,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import { query } from "../../helpers/query.ts";
 
 export class UserApi extends Endpoint {
   /** Метод позволяет получить список состоящих в аккаунте пользователей. */
@@ -29,9 +29,12 @@ export class UserApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретного пользователя, состоящего в аккаунте, по ID. */
-  getUserById(id: number, params?: {
-    with?: With<["role", "group", "uuid", "amojo_id", "user_rank", "phone_number"]>;
-  }): Promise<ResponseGetUserById> {
+  getUserById(
+    id: number,
+    params?: {
+      with?: With<["role", "group", "uuid", "amojo_id", "user_rank", "phone_number"]>;
+    },
+  ): Promise<ResponseGetUserById> {
     return this.rest.get<ResponseGetUserById>({
       url: `/api/v4/users/${id}`,
       query: query(params),
@@ -47,11 +50,7 @@ export class UserApi extends Endpoint {
   }
 
   /** Метод позволяет получить список ролей пользователей в аккаунте. */
-  getRoles(params?: {
-    with?: With<["users"]>;
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseGetRoles> {
+  getRoles(params?: { with?: With<["users"]>; page?: number; limit?: number }): Promise<ResponseGetRoles> {
     return this.rest.get<ResponseGetRoles>({
       url: "/api/v4/roles",
       query: query(params),
@@ -59,9 +58,12 @@ export class UserApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретной роли аккаунта по ID. */
-  getRoleById(id: number, params?: {
-    with?: With<["users"]>;
-  }): Promise<ResponseGetRoleById> {
+  getRoleById(
+    id: number,
+    params?: {
+      with?: With<["users"]>;
+    },
+  ): Promise<ResponseGetRoleById> {
     return this.rest.get<ResponseGetRoleById>({
       url: `/api/v4/roles/${id}`,
       query: query(params),

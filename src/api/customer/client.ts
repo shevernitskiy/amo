@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestAddCustomer,
@@ -15,16 +18,10 @@ import type {
   ResponseUpdateCustomerById,
   ResponseUpdateCustomers,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class CustomerApi extends Endpoint {
   /** Метод позволяет включать/выключать функционал покупателей, а также менять режим функционала. */
-  updateCustomersMode(params: {
-    mode: "segments" | "periodicity";
-    is_enabled: boolean;
-  }): Promise<typeof params> {
+  updateCustomersMode(params: { mode: "segments" | "periodicity"; is_enabled: boolean }): Promise<typeof params> {
     return this.rest.patch<typeof params>({
       url: "/api/v4/customers/mode",
       payload: params as JSONValue,
@@ -52,9 +49,12 @@ export class CustomerApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретного покупателя по ID. */
-  getCustomerById(id: number, params?: {
-    with?: With<["catalog_elements", "contacts", "companies"]>;
-  }): Promise<ResponseGetCustomerById> {
+  getCustomerById(
+    id: number,
+    params?: {
+      with?: With<["catalog_elements", "contacts", "companies"]>;
+    },
+  ): Promise<ResponseGetCustomerById> {
     return this.rest.get<ResponseGetCustomerById>({
       url: `/api/v4/customers/${id}`,
       query: query(params),
@@ -98,11 +98,14 @@ export class CustomerApi extends Endpoint {
   }
 
   /** Метод позволяет получить список транзакций покупателя по ID. */
-  getTransactionsByCustomerId(customer_id: number, params?: {
-    page?: number;
-    limit?: number;
-    filter?: FilterLike<["id"], ["id"], never, never, never>;
-  }): Promise<ResponseGetCustomerById> {
+  getTransactionsByCustomerId(
+    customer_id: number,
+    params?: {
+      page?: number;
+      limit?: number;
+      filter?: FilterLike<["id"], ["id"], never, never, never>;
+    },
+  ): Promise<ResponseGetCustomerById> {
     return this.rest.get<ResponseGetCustomerById>({
       url: `/api/v4/customers/${customer_id}/transactions`,
       query: query(params),
@@ -136,10 +139,13 @@ export class CustomerApi extends Endpoint {
   }
 
   /** Метод позволяет получить подписчиков конкретной сущности. */
-  getCustomerSubscriptionById(customer_id: number, params?: {
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseCustomerSubscriptionById> {
+  getCustomerSubscriptionById(
+    customer_id: number,
+    params?: {
+      page?: number;
+      limit?: number;
+    },
+  ): Promise<ResponseCustomerSubscriptionById> {
     return this.rest.get<ResponseCustomerSubscriptionById>({
       url: `/api/v4/customers/${customer_id}/subscriptions`,
       query: query(params),

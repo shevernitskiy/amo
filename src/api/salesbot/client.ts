@@ -1,6 +1,7 @@
-import type { JSONValue, With } from "../../typings/utility.ts";
+import { Endpoint } from "../../core/endpoint.ts";
 import type { FilterLike } from "../../helpers/filter.ts";
 import { query } from "../../helpers/query.ts";
+import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestRunSalesBot,
   RequestRunSalesBot4Task,
@@ -10,7 +11,6 @@ import type {
   ResponseGetSalesBots,
   ResponseRunSalesBotTasks,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
 
 export class SalesBotApi extends Endpoint {
   /** Метод позволяет получить список Salesbot в аккаунте. Метод API v4. */
@@ -27,9 +27,12 @@ export class SalesBotApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретного Salesbot по ID. Метод API v4. */
-  getSalesBotById(id: number, params?: {
-    with?: With<["favorite"]>;
-  }): Promise<ResponseGetSalesBotById> {
+  getSalesBotById(
+    id: number,
+    params?: {
+      with?: With<["favorite"]>;
+    },
+  ): Promise<ResponseGetSalesBotById> {
     return this.rest.get<ResponseGetSalesBotById>({
       url: `/api/v4/bots/${id}`,
       query: query(params),

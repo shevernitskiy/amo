@@ -1,16 +1,11 @@
 import type { Company, Contact, Customer, Lead, Segment, Tag } from "./entities.ts";
 
-export type JSONValue =
-  | string
-  | number
-  | boolean
-  | null
-  | { [x: string]: JSONValue }
-  | Array<JSONValue>;
+export type JSONValue = string | number | boolean | null | { [x: string]: JSONValue } | Array<JSONValue>;
 
-export type DeepPartial<T> = T extends object ? {
-    [P in keyof T]?: DeepPartial<T[P]>;
-  }
+export type DeepPartial<T> = T extends object
+  ? {
+      [P in keyof T]?: DeepPartial<T[P]>;
+    }
   : T;
 
 export type Order<T extends string[]> = {
@@ -18,7 +13,7 @@ export type Order<T extends string[]> = {
   type: "asc" | "desc";
 };
 
-export type With<T extends string[]> = (T[keyof T])[];
+export type With<T extends string[]> = T[keyof T][];
 
 export type Links = {
   _links: {

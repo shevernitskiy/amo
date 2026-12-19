@@ -1,4 +1,3 @@
-import type { Embedded, Links, Page, RequestId, Total } from "../../typings/utility.ts";
 import type {
   Company,
   Contact,
@@ -7,23 +6,27 @@ import type {
   UnsrotedMetadataForm,
   UnsrotedMetadataSip,
 } from "../../typings/entities.ts";
+import type { Embedded, Links, Page, RequestId, Total } from "../../typings/utility.ts";
 
-export type ResponseGetUnsorted = Links & Page & {
-  _embedded: {
-    unsorted: (Unsorted & Links & {
-      _embedded: Pick<Embedded, "contacts" | "companies" | "leads">;
-    })[];
+export type ResponseGetUnsorted = Links &
+  Page & {
+    _embedded: {
+      unsorted: (Unsorted &
+        Links & {
+          _embedded: Pick<Embedded, "contacts" | "companies" | "leads">;
+        })[];
+    };
   };
-};
 
-export type ResponseGetUnsortedByUid = Links & Unsorted & {
-  _embedded: Pick<Embedded, "contacts" | "companies" | "leads">;
-};
+export type ResponseGetUnsortedByUid = Links &
+  Unsorted & {
+    _embedded: Pick<Embedded, "contacts" | "companies" | "leads">;
+  };
 
-export type RequestAddUnsorted<T> =
-  & Partial<Pick<Unsorted, "source_uid" | "source_name" | "pipeline_id" | "created_at">>
-  & RequestId
-  & {
+export type RequestAddUnsorted<T> = Partial<
+  Pick<Unsorted, "source_uid" | "source_name" | "pipeline_id" | "created_at">
+> &
+  RequestId & {
     metadata?: T;
     _embedded?: {
       contacts?: Partial<Contact>[];
@@ -37,11 +40,12 @@ export type RequestAddUnsortedForm = RequestAddUnsorted<UnsrotedMetadataForm>;
 
 export type ResponseAddUnsorted = Total & {
   _embedded: {
-    unsorted: (Links & RequestId & {
-      uid: string;
-      account_id: number;
-      _embedded: Pick<Embedded, "leads" | "contacts" | "companies">;
-    })[];
+    unsorted: (Links &
+      RequestId & {
+        uid: string;
+        account_id: number;
+        _embedded: Pick<Embedded, "leads" | "contacts" | "companies">;
+      })[];
   };
 };
 

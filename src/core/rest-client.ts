@@ -1,11 +1,10 @@
-import { BypassQueue, ConcurrentPool, DelayQueue } from "./async-queue.ts";
 import { ApiError } from "../errors/api.ts";
 import { AuthError } from "../errors/auth.ts";
 import { HttpError } from "../errors/http.ts";
 import { NoContentError } from "../errors/no-content.ts";
-
 import type { OAuth, OAuthCode, OAuthRefresh } from "../typings/auth.ts";
 import type { HttpMethod, Options, RequestInit } from "../typings/lib.ts";
+import { BypassQueue, ConcurrentPool, DelayQueue } from "./async-queue.ts";
 
 export class RestClient {
   private url_base: string;
@@ -14,7 +13,7 @@ export class RestClient {
 
   constructor(
     private base_url: string,
-    private auth: OAuthCode | OAuth & Pick<OAuthRefresh, "client_id" | "client_secret" | "redirect_uri">,
+    private auth: OAuthCode | (OAuth & Pick<OAuthRefresh, "client_id" | "client_secret" | "redirect_uri">),
     private options?: Options,
   ) {
     this.url_base = `https://${this.base_url}`; //subdomain.amocrm.ru | subdomain.kommo.com
@@ -49,13 +48,13 @@ export class RestClient {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(value),
-      })
+      }),
     );
     if (res.ok === false) {
       throw new AuthError(res.body ? await res.json() : "Empty");
     }
     const data = (await res.json()) as OAuth;
-    this._token = { ...data, expires_at: Date.now() + (data.expires_in * 1000) };
+    this._token = { ...data, expires_at: Date.now() + data.expires_in * 1000 };
     if (this.options?.on_token !== undefined) {
       this.options.on_token(this._token);
     }
@@ -101,11 +100,11 @@ export class RestClient {
             ...init.headers,
           },
           body: init.payload ? JSON.stringify(init.payload) : undefined,
-        })
+        }),
       );
 
       await this.checkError(res, method);
-      return res.body ? (await res.json()) as T : null as T;
+      return res.body ? ((await res.json()) as T) : (null as T);
     } catch (err) {
       if (this.options?.on_error) {
         this.options.on_error(err as Error | AuthError | ApiError | NoContentError | HttpError);
@@ -137,13 +136,16 @@ export class RestClient {
   }
 
   private isOAuthCode(
-    auth: OAuthCode | OAuth & Pick<OAuthRefresh, "client_id" | "client_secret" | "redirect_uri">,
+    auth: OAuthCode | (OAuth & Pick<OAuthRefresh, "client_id" | "client_secret" | "redirect_uri">),
   ): auth is OAuthCode {
     return (auth as OAuthCode).code !== undefined;
   }
 
   private isOAuth(auth: OAuthCode | OAuth): auth is OAuth {
-    return (auth as OAuth).access_token !== undefined && (auth as OAuth).expires_at !== undefined &&
-      (auth as OAuth).refresh_token !== undefined;
+    return (
+      (auth as OAuth).access_token !== undefined &&
+      (auth as OAuth).expires_at !== undefined &&
+      (auth as OAuth).refresh_token !== undefined
+    );
   }
 }

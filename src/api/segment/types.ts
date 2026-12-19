@@ -1,11 +1,14 @@
 import type { Segment } from "../../typings/entities.ts";
 import type { Links, Page, PageCount, RequestId, Total } from "../../typings/utility.ts";
 
-export type ResponseGetSegments = Total & Links & Page & PageCount & {
-  _embedded: {
-    segments: ResponseGetSegmentById[];
+export type ResponseGetSegments = Total &
+  Links &
+  Page &
+  PageCount & {
+    _embedded: {
+      segments: ResponseGetSegmentById[];
+    };
   };
-};
 
 export type ResponseGetSegmentById = Links & Segment;
 export type RequestAddSegment = Pick<

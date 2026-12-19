@@ -47,7 +47,10 @@ export class ConcurrentPool<T> implements AsyncQueue<T> {
   private concurrent = 0;
   private timer?: ReturnType<typeof setInterval>;
 
-  constructor(private readonly size: number, private readonly timeframe: number) {
+  constructor(
+    private readonly size: number,
+    private readonly timeframe: number,
+  ) {
     if (size <= 0) throw new Error("Invalid concurrent pool size");
     if (timeframe <= 0) throw new Error("Invalid concurrent pool timeframe");
   }

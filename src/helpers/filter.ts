@@ -61,8 +61,8 @@ export type FilterLike<
 > =
   | Filter<TSingle, TMulti, TRange, TStatus, TCustomField>
   | ((
-    filter: Filter<TSingle, TMulti, TRange, TStatus, TCustomField>,
-  ) => Filter<TSingle, TMulti, TRange, TStatus, TCustomField>);
+      filter: Filter<TSingle, TMulti, TRange, TStatus, TCustomField>,
+    ) => Filter<TSingle, TMulti, TRange, TStatus, TCustomField>);
 
 export function filterLikeToString<
   TSingle extends string[] | never,

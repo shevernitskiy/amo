@@ -1,3 +1,4 @@
+import { Endpoint } from "../../core/endpoint.ts";
 import type {
   RequestAddSegment,
   RequestUpdateSegment,
@@ -6,7 +7,6 @@ import type {
   ResponseGetSegments,
   ResponseUpdateSegment,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
 
 export class SegmentApi extends Endpoint {
   /** Метод позволяет получить список сегментов покупателей в аккаунте. */

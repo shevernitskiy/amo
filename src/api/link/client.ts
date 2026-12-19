@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue } from "../../typings/utility.ts";
 import type {
   RequestAddLinkByEntityId,
@@ -9,15 +12,15 @@ import type {
   ResponseGetLinksByEntityId,
   ResponseGetLinksByEntityType,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class LinkApi extends Endpoint {
   /** Метод позволяет получить связанные сущности по типу основной сущности. */
-  getLinksByEntityType(entity_type: "leads" | "contacts" | "companies" | "customers", params?: {
-    filter?: FilterLike<["to_entity_id", "to_entity_type", "to_catalog_id"], ["entity_id"], never, never, never>;
-  }): Promise<ResponseGetLinksByEntityType> {
+  getLinksByEntityType(
+    entity_type: "leads" | "contacts" | "companies" | "customers",
+    params?: {
+      filter?: FilterLike<["to_entity_id", "to_entity_type", "to_catalog_id"], ["entity_id"], never, never, never>;
+    },
+  ): Promise<ResponseGetLinksByEntityType> {
     return this.rest.get<ResponseGetLinksByEntityType>({
       url: `/api/v4/${entity_type}/links`,
       query: query(params),
@@ -25,9 +28,13 @@ export class LinkApi extends Endpoint {
   }
 
   /** Метод позволяет получить связанные сущности по ID основной сущности. */
-  getLinksByEntityId(id: number, entity_type: "leads" | "contacts" | "companies" | "customers", params?: {
-    filter?: FilterLike<["to_entity_id", "to_entity_type", "to_catalog_id"], never, never, never, never>;
-  }): Promise<ResponseGetLinksByEntityId> {
+  getLinksByEntityId(
+    id: number,
+    entity_type: "leads" | "contacts" | "companies" | "customers",
+    params?: {
+      filter?: FilterLike<["to_entity_id", "to_entity_type", "to_catalog_id"], never, never, never, never>;
+    },
+  ): Promise<ResponseGetLinksByEntityId> {
     return this.rest.get<ResponseGetLinksByEntityId>({
       url: `/api/v4/${entity_type}/${id}/links`,
       query: query(params),

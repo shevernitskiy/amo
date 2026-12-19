@@ -2,7 +2,6 @@
   "name": "@shevernitskiy/amo",
   "version": "0.3.0",
   "private": true,
-  "type": "module",
   "description": "amoCRM API client",
   "license": "MIT",
   "author": "shevernitskiy",
@@ -10,11 +9,13 @@
     "type": "git",
     "url": "https://github.com/shevernitskiy/amo"
   },
+  "type": "module",
   "scripts": {
     "start": "bun run ./run.ts",
     "dev": "bun --watch ./run.ts",
     "test": "bun test",
-    "check": "tsc",
+    "check": "bun check",
+    "lint": "bun lint --fix",
     "npm": "bun run ./scripts/build-npm.ts",
     "version": "bun run ./scripts/project-version.ts"
   },

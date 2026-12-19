@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, Order } from "../../typings/utility.ts";
 import type {
   RequestAddTask,
@@ -13,9 +16,6 @@ import type {
   ResponseUpdateTaskById,
   ResponseUpdateTasks,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class TaskApi extends Endpoint {
   /** Метод позволяет получить список задач в аккаунте. */

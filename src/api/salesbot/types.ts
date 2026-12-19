@@ -37,11 +37,14 @@ export type ResponseRunSalesBotTasks = Links & { success: boolean };
 
 // API v4 ------------------------------------------------------------------
 
-export type ResponseGetSalesBots = Total & Page & PageCount & Links & {
-  _embedded: {
-    items: SalesBot[];
+export type ResponseGetSalesBots = Total &
+  Page &
+  PageCount &
+  Links & {
+    _embedded: {
+      items: SalesBot[];
+    };
   };
-};
 
 export type ResponseGetSalesBotById = SalesBot;
 

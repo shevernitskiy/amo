@@ -1,3 +1,7 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
+import type { JSONValue } from "../../typings/utility.ts";
 import type {
   RequestAddChatTemplate,
   RequestDeleteChatTemplate,
@@ -11,11 +15,6 @@ import type {
   ResponseUpdateChatTemplates,
   ResponseUpdateStatusWhatsAppTemplate,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
-
-import type { JSONValue } from "../../typings/utility.ts";
 
 export class ChatTemplateApi extends Endpoint {
   /** Метод позволяет получить список шаблонов в аккаунте. */

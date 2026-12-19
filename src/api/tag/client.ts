@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue } from "../../typings/utility.ts";
 import type {
   RequesDeleteTagToEntity,
@@ -8,20 +11,20 @@ import type {
   ResponseDeleteTagsToEntities,
   ResponseGetTags,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 type Entities = "leads" | "contacts" | "companies" | "customers";
 
 export class TagApi extends Endpoint {
   /** Метод позволяет получить список тегов для сущности в аккаунте. */
-  getTags(entity_type: Entities, params?: {
-    page?: number;
-    limit?: number;
-    query?: string;
-    filter?: FilterLike<["id", "name"], ["id"], never, never, never>;
-  }): Promise<ResponseGetTags> {
+  getTags(
+    entity_type: Entities,
+    params?: {
+      page?: number;
+      limit?: number;
+      query?: string;
+      filter?: FilterLike<["id", "name"], ["id"], never, never, never>;
+    },
+  ): Promise<ResponseGetTags> {
     return this.rest.get<ResponseGetTags>({
       url: `/api/v4/${entity_type}/tags`,
       query: query(params),
@@ -29,10 +32,7 @@ export class TagApi extends Endpoint {
   }
 
   /** Метод позволяет добавлять теги для указанной в URL сущности пакетно. */
-  addTags(
-    entity_type: Entities,
-    tags: RequestAddTag[],
-  ): Promise<ResponseAddTags> {
+  addTags(entity_type: Entities, tags: RequestAddTag[]): Promise<ResponseAddTags> {
     return this.rest.post<ResponseAddTags>({
       url: `/api/v4/${entity_type}/tags`,
       payload: tags as JSONValue,

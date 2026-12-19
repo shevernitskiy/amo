@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, Order, With } from "../../typings/utility.ts";
 import type {
   RequestAddComplex,
@@ -11,9 +14,6 @@ import type {
   ResponseUpdateLead,
   ResponseUpdateLeads,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import { query } from "../../helpers/query.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
 
 export class LeadApi extends Endpoint {
   /** Метод позволяет получить список сделок в аккаунте. */
@@ -48,19 +48,22 @@ export class LeadApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретной сделки по ID. */
-  getLeadById(id: number, params?: {
-    with?: With<
-      [
-        "catalog_elements",
-        "is_price_modified_by_robot",
-        "loss_reason",
-        "contacts",
-        "only_deleted",
-        "source_id",
-        "source",
-      ]
-    >;
-  }): Promise<ResponseGetLeadById> {
+  getLeadById(
+    id: number,
+    params?: {
+      with?: With<
+        [
+          "catalog_elements",
+          "is_price_modified_by_robot",
+          "loss_reason",
+          "contacts",
+          "only_deleted",
+          "source_id",
+          "source",
+        ]
+      >;
+    },
+  ): Promise<ResponseGetLeadById> {
     return this.rest.get<ResponseGetLeadById>({
       url: `/api/v4/leads/${id}`,
       query: query(params),
@@ -100,10 +103,13 @@ export class LeadApi extends Endpoint {
   }
 
   /** Метод позволяет получить подписчиков конкретной сущности. */
-  getLeadSubscriptionById(lead_id: number, params?: {
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseLeadSubscriptionById> {
+  getLeadSubscriptionById(
+    lead_id: number,
+    params?: {
+      page?: number;
+      limit?: number;
+    },
+  ): Promise<ResponseLeadSubscriptionById> {
     return this.rest.get<ResponseLeadSubscriptionById>({
       url: `/api/v4/leads/${lead_id}/subscriptions`,
       query: query(params),

@@ -1,3 +1,7 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
+import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestAddSource,
   RequestCreateCRMPlugin,
@@ -15,11 +19,6 @@ import type {
   ResponseUpdateSourceById,
   ResponseUpdateSources,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
-
-import type { JSONValue, With } from "../../typings/utility.ts";
 
 export class SourceApi extends Endpoint {
   /** Метод позволяет получить список источников интеграции. */
@@ -109,11 +108,7 @@ export class SourceApi extends Endpoint {
   }
 
   /** Метод позволяет получить пагинированный список параметров моделей всех CRM Plugin в аккаунте. */
-  getCRMPlugins(params?: {
-    with?: With<["scripts"]>;
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseGetCRMPlugins> {
+  getCRMPlugins(params?: { with?: With<["scripts"]>; page?: number; limit?: number }): Promise<ResponseGetCRMPlugins> {
     return this.rest.get<ResponseGetCRMPlugins>({
       url: `/api/v4/website_buttons`,
       query: query(params),

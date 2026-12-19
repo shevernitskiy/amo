@@ -1,7 +1,7 @@
-import type { RequestAddWebhook, RequestDeleteWebhook, ResponseAddWebhook, ResponseGetWebhooks } from "./types.ts";
 import { Endpoint } from "../../core/endpoint.ts";
 import type { FilterLike } from "../../helpers/filter.ts";
 import { query } from "../../helpers/query.ts";
+import type { RequestAddWebhook, RequestDeleteWebhook, ResponseAddWebhook, ResponseGetWebhooks } from "./types.ts";
 
 export class WebhookApi extends Endpoint {
   /** Метод позволяет получить список установленных вебхуков в аккаунте. */

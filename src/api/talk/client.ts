@@ -1,7 +1,7 @@
-import type { ResponseGetTalkById, ResponseGetTalks } from "./types.ts";
 import { Endpoint } from "../../core/endpoint.ts";
 import type { FilterLike } from "../../helpers/filter.ts";
 import { query } from "../../helpers/query.ts";
+import type { ResponseGetTalkById, ResponseGetTalks } from "./types.ts";
 
 export class TalkApi extends Endpoint {
   /** Метод позволяет получить список бесед в аккаунте. */
@@ -30,9 +30,12 @@ export class TalkApi extends Endpoint {
   }
 
   /** Метод позволяет запустить NPS-бота или закрыть беседу по ID. */
-  closeTalkById(id: number, params?: {
-    force_close: boolean;
-  }): Promise<void> {
+  closeTalkById(
+    id: number,
+    params?: {
+      force_close: boolean;
+    },
+  ): Promise<void> {
     return this.rest.post<void>({
       url: `/api/v4/talks/${id}/close`,
       payload: params,

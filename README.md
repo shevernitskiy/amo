@@ -90,6 +90,7 @@ need to refresh it often). More [examples](https://github.com/shevernitskiy/amo/
 
 ```ts
 import { readFileSync, writeFileSync } from "node:fs";
+
 import { Amo, ApiError, AuthError } from "@shevernitskiy/amo";
 
 try {

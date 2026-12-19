@@ -1,11 +1,12 @@
 import type { Tag } from "../../typings/entities.ts";
 import type { Links, Page, RequestId, Total } from "../../typings/utility.ts";
 
-export type ResponseGetTags = Page & Links & {
-  _embedded: {
-    tags: Tag[];
+export type ResponseGetTags = Page &
+  Links & {
+    _embedded: {
+      tags: Tag[];
+    };
   };
-};
 
 export type RequestAddTag = Pick<Tag, "name" | "color"> & RequestId;
 export type ResponseAddTags = Total & {
@@ -21,10 +22,13 @@ export type RequestAddTagToEntity = { id: number } & {
 };
 
 export type ResponseAddTagsToEntities<T extends string> = Links & {
-  _embedded: Record<T, (Links & {
-    id: number;
-    updated_at: number;
-  })[]>;
+  _embedded: Record<
+    T,
+    (Links & {
+      id: number;
+      updated_at: number;
+    })[]
+  >;
 };
 
 export type RequesDeleteTagToEntity = { id: number } & {

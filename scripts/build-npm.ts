@@ -68,14 +68,7 @@ const pakcage = {
       default: "./mod.js",
     },
   },
-  keywords: [
-    "amo",
-    "amoCRM",
-    "api",
-    "client",
-    "library",
-    "wrapper",
-  ],
+  keywords: ["amo", "amoCRM", "api", "client", "library", "wrapper"],
 };
 writeFileSync("./npm/package.json", JSON.stringify(pakcage, null, 2) + "\n");
 

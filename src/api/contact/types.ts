@@ -1,21 +1,23 @@
 import type { Contact } from "../../typings/entities.ts";
 import type { Embedded, Links, Page, RequestId, Total } from "../../typings/utility.ts";
 
-export type ResponseGetContacts = Page & Links & {
-  _embedded: {
-    contacts: (Contact & Links & {
-      _embedded: Pick<Embedded, "tags" | "companies" | "customers" | "leads" | "catalog_elements">;
-    })[];
+export type ResponseGetContacts = Page &
+  Links & {
+    _embedded: {
+      contacts: (Contact &
+        Links & {
+          _embedded: Pick<Embedded, "tags" | "companies" | "customers" | "leads" | "catalog_elements">;
+        })[];
+    };
   };
-};
 
-export type ResponseGetContactById = Contact & Links & {
-  _embedded: Pick<Embedded, "tags" | "companies" | "customers" | "leads" | "catalog_elements">;
-};
+export type ResponseGetContactById = Contact &
+  Links & {
+    _embedded: Pick<Embedded, "tags" | "companies" | "customers" | "leads" | "catalog_elements">;
+  };
 
-export type RequestAddContact =
-  & RequestId
-  & Partial<
+export type RequestAddContact = RequestId &
+  Partial<
     Pick<
       Contact,
       | "name"
@@ -43,9 +45,8 @@ export type ResponseAddContacts = Links & {
   };
 };
 
-export type RequestUpdateContact =
-  & RequestId
-  & Partial<
+export type RequestUpdateContact = RequestId &
+  Partial<
     Pick<
       Contact,
       | "id"

@@ -4,14 +4,17 @@ import { order } from "../helpers/order.ts";
 export function query(params?: any): string {
   if (params === undefined || params === null) return "";
 
-  const query = params === undefined ? undefined : {
-    ...params,
-    with: params.with === undefined ? undefined : params.with.join(","),
-    order: params.order === undefined ? undefined : order(params.order),
-    filter: params.filter === undefined ? undefined : filterLikeToString(params.filter),
-    chat_id: params.chat_id === undefined ? undefined : params.chat_id.join(","),
-    contact_id: params.contact_id === undefined ? undefined : params.contact_id.join(","),
-  };
+  const query =
+    params === undefined
+      ? undefined
+      : {
+          ...params,
+          with: params.with === undefined ? undefined : params.with.join(","),
+          order: params.order === undefined ? undefined : order(params.order),
+          filter: params.filter === undefined ? undefined : filterLikeToString(params.filter),
+          chat_id: params.chat_id === undefined ? undefined : params.chat_id.join(","),
+          contact_id: params.contact_id === undefined ? undefined : params.contact_id.join(","),
+        };
 
   const result: string[] = [];
 

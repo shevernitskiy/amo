@@ -1,18 +1,17 @@
 import type { Note } from "../../typings/entities.ts";
 import type { DeepPartial, Links, Page, RequestId } from "../../typings/utility.ts";
 
-export type ResponseGetNotesByEntityType = Page & Links & {
-  _embedded: {
-    notes: ResponseGetNotesById[];
+export type ResponseGetNotesByEntityType = Page &
+  Links & {
+    _embedded: {
+      notes: ResponseGetNotesById[];
+    };
   };
-};
 
 export type ResponseGetNotesByEntityId = ResponseGetNotesByEntityType;
 export type ResponseGetNotesById = Links & Note;
-export type RequestAddNote =
-  & DeepPartial<Pick<Note, "entity_id" | "created_by" | "note_type" | "params">>
-  & RequestId
-  & {
+export type RequestAddNote = DeepPartial<Pick<Note, "entity_id" | "created_by" | "note_type" | "params">> &
+  RequestId & {
     is_need_to_trigger_digital_pipeline?: boolean;
   };
 

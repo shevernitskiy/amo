@@ -1,5 +1,5 @@
-import type { RequestCreateShortLink, ResponseCreateShortLinks } from "./types.ts";
 import { Endpoint } from "../../core/endpoint.ts";
+import type { RequestCreateShortLink, ResponseCreateShortLinks } from "./types.ts";
 
 export class ShortLinkApi extends Endpoint {
   createShortLinks(links: RequestCreateShortLink[]): Promise<ResponseCreateShortLinks> {

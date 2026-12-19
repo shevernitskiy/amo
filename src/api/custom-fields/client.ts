@@ -1,3 +1,5 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue } from "../../typings/utility.ts";
 import type {
   RequestAddCustomField,
@@ -15,15 +17,17 @@ import type {
   ResponseUpdateCustomFields,
   ResponseUpdateCustomFieldsGroupById,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import { query } from "../../helpers/query.ts";
 
 export class CustomFieldsApi extends Endpoint {
   /** Метод позволяет получить список полей сущности в аккаунте. */
-  getCustomFields(entity_type: "catalogs", catalog_id: number, params?: {
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseGetCustomFields>;
+  getCustomFields(
+    entity_type: "catalogs",
+    catalog_id: number,
+    params?: {
+      page?: number;
+      limit?: number;
+    },
+  ): Promise<ResponseGetCustomFields>;
   getCustomFields(
     entity_type: "leads" | "contacts" | "companies" | "customers" | "customers/segments",
     catalog_id?: number,
@@ -53,11 +57,7 @@ export class CustomFieldsApi extends Endpoint {
     id: number,
     entity_type: "leads" | "contacts" | "companies" | "customers" | "customers/segments",
   ): Promise<ResponseGetCustomFieldById>;
-  getCustomFieldById(
-    id: number,
-    entity_type: string,
-    catalog_id?: number,
-  ): Promise<ResponseGetCustomFieldById> {
+  getCustomFieldById(id: number, entity_type: string, catalog_id?: number): Promise<ResponseGetCustomFieldById> {
     let url = `/api/v4/${entity_type}/custom_fields/${id}`;
     if (entity_type === "catalogs" && catalog_id !== undefined) {
       url = `/api/v4/${entity_type}/${catalog_id}/custom_fields/${id}`;

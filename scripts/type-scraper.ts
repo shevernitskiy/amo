@@ -33,7 +33,7 @@ export async function parseTableFromUrl(
 
     let line = "  ";
     if (nested.length === 1 && nest === "") {
-      nest === "";
+      nest = "";
     }
     if (nested.length > 1 && nest === "") {
       nest = nested[0];

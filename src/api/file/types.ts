@@ -29,11 +29,12 @@ export type ResponseUploadFileLastChunk = File & {
   };
 };
 
-export type ResponseGetFiles = Count & Links & {
-  _embedded: {
-    files: ResponseGetFileByUUID[];
+export type ResponseGetFiles = Count &
+  Links & {
+    _embedded: {
+      files: ResponseGetFileByUUID[];
+    };
   };
-};
 
 export type ResponseGetFileByUUID = ResponseUploadFileLastChunk;
 export type RequestUpdateFile = Partial<Pick<File, "name" | "version_uuid">>;
@@ -41,17 +42,18 @@ export type ResponseUpdateFile = ResponseGetFileByUUID;
 export type RequestDeleteFile = Pick<File, "uuid">;
 export type RequestRestoreFile = RequestDeleteFile;
 export type ResponseRestoreFiles = ResponseGetFiles;
-export type ResponseGetFileVersionByUUID = Count & Links & {
-  _embedded: {
-    versions: (File & {
-      file_uuid: string;
-      _links: {
-        download: { href: string };
-        self: { href: string };
-      };
-    })[];
+export type ResponseGetFileVersionByUUID = Count &
+  Links & {
+    _embedded: {
+      versions: (File & {
+        file_uuid: string;
+        _links: {
+          download: { href: string };
+          self: { href: string };
+        };
+      })[];
+    };
   };
-};
 
 export type ResponseGetEntityFiles = Links & {
   _embedded: {

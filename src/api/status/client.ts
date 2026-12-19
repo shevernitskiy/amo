@@ -1,3 +1,4 @@
+import { Endpoint } from "../../core/endpoint.ts";
 import type {
   RequestAddStatus,
   RequestUpdateStatus,
@@ -6,7 +7,6 @@ import type {
   ResponseGetStatuses,
   ResponseUpdateStatus,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
 
 export class StatusApi extends Endpoint {
   /** Метод позволяет получить список статусов покупателей в аккаунте. */

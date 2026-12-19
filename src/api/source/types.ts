@@ -1,11 +1,12 @@
 import type { CRMPlugin, Source } from "../../typings/entities.ts";
 import type { DeepPartial, Links, Page, Total } from "../../typings/utility.ts";
 
-export type ResponseGetSources = Total & Links & {
-  _embedded: {
-    sources: ResponseGetSourceById[];
+export type ResponseGetSources = Total &
+  Links & {
+    _embedded: {
+      sources: ResponseGetSourceById[];
+    };
   };
-};
 
 export type ResponseGetSourceById = Links & Source;
 export type RequestAddSource = DeepPartial<
@@ -44,8 +45,9 @@ export type RequestUpdateCRMPlugin = {
 
 export type ResponseUpdateCRMPlugin = CRMPlugin;
 export type ResponseGetCRMPlugin = CRMPlugin;
-export type ResponseGetCRMPlugins = Page & Links & {
-  _embedded: {
-    website_buttons: CRMPlugin[];
+export type ResponseGetCRMPlugins = Page &
+  Links & {
+    _embedded: {
+      website_buttons: CRMPlugin[];
+    };
   };
-};

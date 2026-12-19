@@ -1,17 +1,19 @@
-import type { Links, Page, RequestId } from "../../typings/utility.ts";
 import type { Catalog, CatalogElement } from "../../typings/entities.ts";
+import type { Links, Page, RequestId } from "../../typings/utility.ts";
 
-export type ResponseGetCatalogs = Page & Links & {
-  _embedded: {
-    catalogs: ResponseGetCatalog[];
+export type ResponseGetCatalogs = Page &
+  Links & {
+    _embedded: {
+      catalogs: ResponseGetCatalog[];
+    };
   };
-};
 
 export type ResponseGetCatalog = Links & Catalog;
 
-export type RequestAddCatalog =
-  & Partial<Pick<Catalog, "name" | "type" | "sort" | "can_add_elements" | "can_link_multiple">>
-  & RequestId;
+export type RequestAddCatalog = Partial<
+  Pick<Catalog, "name" | "type" | "sort" | "can_add_elements" | "can_link_multiple">
+> &
+  RequestId;
 
 export type ResponseAddCatalogs = Links & {
   _embedded: {
@@ -19,9 +21,8 @@ export type ResponseAddCatalogs = Links & {
   };
 };
 
-export type RequestUpdateCatalog =
-  & Partial<Pick<Catalog, "name" | "can_add_elements" | "can_link_multiple">>
-  & RequestId;
+export type RequestUpdateCatalog = Partial<Pick<Catalog, "name" | "can_add_elements" | "can_link_multiple">> &
+  RequestId;
 
 export type ResponseUpdateCatalogs = Links & {
   _embedded: {
@@ -31,11 +32,12 @@ export type ResponseUpdateCatalogs = Links & {
 
 export type ResponseUpdateCatalog = Links & Catalog & RequestId;
 
-export type ResponseGetCatalogElements = Page & Links & {
-  _embedded: {
-    elements: ResponseGetCatalogElement[];
+export type ResponseGetCatalogElements = Page &
+  Links & {
+    _embedded: {
+      elements: ResponseGetCatalogElement[];
+    };
   };
-};
 
 export type ResponseGetCatalogElement = Links & CatalogElement;
 

@@ -1,5 +1,5 @@
-import type { ResponseEnableProducts, ResponseGetStatusProducts } from "./types.ts";
 import { Endpoint } from "../../core/endpoint.ts";
+import type { ResponseEnableProducts, ResponseGetStatusProducts } from "./types.ts";
 
 export class ProductApi extends Endpoint {
   enableProducts(enable: boolean): Promise<ResponseEnableProducts> {

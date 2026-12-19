@@ -36,18 +36,12 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
    */
   on<K extends keyof E>(eventName: K, listener: (...args: E[K]) => void): this;
   on<K extends keyof E>(eventName: K): AsyncIterableIterator<E[K]>;
-  on<K extends keyof E>(
-    eventName: K,
-    listener?: (...args: E[K]) => void,
-  ): this | AsyncIterableIterator<E[K]> {
+  on<K extends keyof E>(eventName: K, listener?: (...args: E[K]) => void): this | AsyncIterableIterator<E[K]> {
     if (listener) {
       if (!this.listeners[eventName]) {
         this.listeners[eventName] = [];
       }
-      if (
-        this.limit !== 0 &&
-        this.listeners[eventName]!.length >= this.limit
-      ) {
+      if (this.limit !== 0 && this.listeners[eventName]!.length >= this.limit) {
         throw new TypeError("Listeners limit reached: limit is " + this.limit);
       }
       this.listeners[eventName]!.push({
@@ -59,10 +53,7 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
       if (!this.onWriters[eventName]) {
         this.onWriters[eventName] = [];
       }
-      if (
-        this.limit !== 0 &&
-        this.onWriters[eventName]!.length >= this.limit
-      ) {
+      if (this.limit !== 0 && this.onWriters[eventName]!.length >= this.limit) {
         throw new TypeError("Listeners limit reached: limit is " + this.limit);
       }
 
@@ -78,22 +69,13 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
    * If no listener is passed, it returns a Promise that will resolve once
    * eventName is emitted.
    */
-  once<K extends keyof E>(
-    eventName: K,
-    listener: (...args: E[K]) => void,
-  ): this;
+  once<K extends keyof E>(eventName: K, listener: (...args: E[K]) => void): this;
   once<K extends keyof E>(eventName: K): Promise<E[K]>;
-  once<K extends keyof E>(
-    eventName: K,
-    listener?: (...args: E[K]) => void,
-  ): this | Promise<E[K]> {
+  once<K extends keyof E>(eventName: K, listener?: (...args: E[K]) => void): this | Promise<E[K]> {
     if (!this.listeners[eventName]) {
       this.listeners[eventName] = [];
     }
-    if (
-      this.limit !== 0 &&
-      this.listeners[eventName]!.length >= this.limit
-    ) {
+    if (this.limit !== 0 && this.listeners[eventName]!.length >= this.limit) {
       throw new TypeError("Listeners limit reached: limit is " + this.limit);
     }
     if (listener) {
@@ -119,15 +101,10 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
    * If no eventName is passed, all listeners will be removed from the EventEmitter,
    * including the async iterator for the class
    */
-  async off<K extends keyof E>(
-    eventName?: K,
-    listener?: (...args: E[K]) => void,
-  ): Promise<this> {
+  async off<K extends keyof E>(eventName?: K, listener?: (...args: E[K]) => void): Promise<this> {
     if (!isNullish(eventName)) {
       if (listener) {
-        this.listeners[eventName] = this.listeners[eventName]?.filter(
-          ({ cb }) => cb !== listener,
-        );
+        this.listeners[eventName] = this.listeners[eventName]?.filter(({ cb }) => cb !== listener);
       } else {
         if (this.onWriters[eventName]) {
           for (const writer of this.onWriters[eventName]!) {
@@ -139,11 +116,7 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
         delete this.listeners[eventName];
       }
     } else {
-      for (
-        const writers of Object.values(
-          this.onWriters,
-        ) as WritableStreamDefaultWriter<E[K]>[][]
-      ) {
+      for (const writers of Object.values(this.onWriters) as WritableStreamDefaultWriter<E[K]>[][]) {
         for (const writer of writers) {
           await writer.close();
         }
@@ -188,17 +161,12 @@ export class EventEmitter<E extends Record<string, unknown[]>> {
     }
   }
 
-  [Symbol.asyncIterator]<K extends keyof E>(): AsyncIterableIterator<
-    { [V in K]: Entry<E, V> }[K]
-  > {
+  [Symbol.asyncIterator]<K extends keyof E>(): AsyncIterableIterator<{ [V in K]: Entry<E, V> }[K]> {
     if (this.limit !== 0 && this.globalWriters.length >= this.limit) {
       throw new TypeError("Listeners limit reached: limit is " + this.limit);
     }
 
-    const { readable, writable } = new TransformStream<
-      Entry<E, K>,
-      Entry<E, K>
-    >();
+    const { readable, writable } = new TransformStream<Entry<E, K>, Entry<E, K>>();
     this.globalWriters.push(writable.getWriter());
     return readable[Symbol.asyncIterator]();
   }

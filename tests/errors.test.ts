@@ -1,8 +1,8 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
 
-import { Amo } from "../src/amo.ts";
 import { ApiError, AuthError, HttpError, NoContentError, WebhookError } from "../mod.ts";
+import { Amo } from "../src/amo.ts";
 
 export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -22,9 +22,13 @@ const token = {
   expires_at: 9992689469610,
 } as const;
 
-const amo = new Amo("mydomain.amocrm.ru", { ...auth, ...token }, {
-  on_token: (new_token) => console.log("New token obtained", new_token),
-});
+const amo = new Amo(
+  "mydomain.amocrm.ru",
+  { ...auth, ...token },
+  {
+    on_token: (new_token) => console.log("New token obtained", new_token),
+  },
+);
 
 test("should return HttpError", async (t) => {
   t.mock.method(global, "fetch", () => {
@@ -111,9 +115,13 @@ test("should return AuthError", async (t) => {
     return new Response(null, { status: 403 });
   });
 
-  const localAmo = new Amo("mydomain.amocrm.ru", { ...auth, ...token, expires_at: 0 }, {
-    on_token: (new_token) => console.log("New token obtained", new_token),
-  });
+  const localAmo = new Amo(
+    "mydomain.amocrm.ru",
+    { ...auth, ...token, expires_at: 0 },
+    {
+      on_token: (new_token) => console.log("New token obtained", new_token),
+    },
+  );
 
   try {
     await localAmo.lead.getLeadById(69);
@@ -130,10 +138,14 @@ test("should return AuthError to error handler", async (t) => {
     return new Response(null, { status: 403 });
   });
 
-  const localAmo = new Amo("mydomain.amocrm.ru", { ...auth, ...token, expires_at: 0 }, {
-    on_token: (new_token) => console.log("New token obtained", new_token),
-    on_error: (err) => assert.ok(err instanceof AuthError, "Error should be instance of AuthError"),
-  });
+  const localAmo = new Amo(
+    "mydomain.amocrm.ru",
+    { ...auth, ...token, expires_at: 0 },
+    {
+      on_token: (new_token) => console.log("New token obtained", new_token),
+      on_error: (err) => assert.ok(err instanceof AuthError, "Error should be instance of AuthError"),
+    },
+  );
 
   await localAmo.lead.getLeadById(69);
 

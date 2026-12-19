@@ -1,3 +1,5 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestAddPipeline,
@@ -13,8 +15,6 @@ import type {
   ResponseUpdatePipeline,
   ResponseUpdateStatus,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import { query } from "../../helpers/query.ts";
 
 export class PipelineApi extends Endpoint {
   /** Метод позволяет получить список воронок сделок в аккаунте. */

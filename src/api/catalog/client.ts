@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, With } from "../../typings/utility.ts";
 import type {
   RequestAddCatalog,
@@ -15,16 +18,10 @@ import type {
   ResponseUpdateCatalogElements,
   ResponseUpdateCatalogs,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class CatalogApi extends Endpoint {
   /** Метод позволяет получить доступные списки в аккаунте. */
-  getCatalogs(params?: {
-    page?: number;
-    limit?: number;
-  }): Promise<ResponseGetCatalogs> {
+  getCatalogs(params?: { page?: number; limit?: number }): Promise<ResponseGetCatalogs> {
     return this.rest.get<ResponseGetCatalogs>({
       url: "/api/v4/catalogs",
       query: query(params),
@@ -63,13 +60,16 @@ export class CatalogApi extends Endpoint {
   }
 
   /** Метод позволяет получить доступные элементы списка в аккаунте. */
-  getCatalogElementsByCatalogId(catalog_id: number, params?: {
-    with?: With<["invoice_link"]>;
-    page?: number;
-    limit?: number;
-    query?: string | number;
-    filter?: FilterLike<["id"], ["id"], never, never, never>;
-  }): Promise<ResponseGetCatalogElements> {
+  getCatalogElementsByCatalogId(
+    catalog_id: number,
+    params?: {
+      with?: With<["invoice_link"]>;
+      page?: number;
+      limit?: number;
+      query?: string | number;
+      filter?: FilterLike<["id"], ["id"], never, never, never>;
+    },
+  ): Promise<ResponseGetCatalogElements> {
     return this.rest.get<ResponseGetCatalogElements>({
       url: `/api/v4/catalogs/${catalog_id}/elements`,
       query: query(params),
@@ -77,9 +77,13 @@ export class CatalogApi extends Endpoint {
   }
 
   /** Метод позволяет получить элемент списка по его ID. */
-  getCatalogElementById(id: number, catalog_id: number, params?: {
-    with?: With<["invoice_link"]>;
-  }): Promise<ResponseGetCatalogElement> {
+  getCatalogElementById(
+    id: number,
+    catalog_id: number,
+    params?: {
+      with?: With<["invoice_link"]>;
+    },
+  ): Promise<ResponseGetCatalogElement> {
     return this.rest.get<ResponseGetCatalogElement>({
       url: `/api/v4/catalogs/${catalog_id}/elements/${id}`,
       query: query(params),

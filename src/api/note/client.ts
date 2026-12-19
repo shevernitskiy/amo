@@ -1,5 +1,8 @@
-import type { JSONValue, Order, With } from "../../typings/utility.ts";
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { NoteEntityType } from "../../typings/entities.ts";
+import type { JSONValue, Order, With } from "../../typings/utility.ts";
 import type {
   RequestAddNote,
   RequestUpdateNote,
@@ -11,25 +14,25 @@ import type {
   ResponseUpdateNoteById,
   ResponseUpdateNotes,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class NoteApi extends Endpoint {
   /** Метод позволяет получить примечания по типу сущности. */
-  getNotesByEntityType(entity_type: NoteEntityType, params?: {
-    with?: With<["is_pinned"]>;
-    page?: number;
-    limit?: number;
-    filter?: FilterLike<
-      ["id", "entity_id", "note_type", "updated_at"],
-      ["id", "entity_id", "note_type"],
-      ["updated_at"],
-      never,
-      never
-    >;
-    order?: Order<["updated_at", "id"]>;
-  }): Promise<ResponseGetNotesByEntityType> {
+  getNotesByEntityType(
+    entity_type: NoteEntityType,
+    params?: {
+      with?: With<["is_pinned"]>;
+      page?: number;
+      limit?: number;
+      filter?: FilterLike<
+        ["id", "entity_id", "note_type", "updated_at"],
+        ["id", "entity_id", "note_type"],
+        ["updated_at"],
+        never,
+        never
+      >;
+      order?: Order<["updated_at", "id"]>;
+    },
+  ): Promise<ResponseGetNotesByEntityType> {
     return this.rest.get<ResponseGetNotesByEntityType>({
       url: `/api/v4/${entity_type}/notes`,
       query: query(params),
@@ -37,13 +40,17 @@ export class NoteApi extends Endpoint {
   }
 
   /** Метод позволяет получить примечания по ID родительской сущности. */
-  getNotesByEntityId(entity_id: number, entity_type: NoteEntityType, params?: {
-    with?: With<["is_pinned"]>;
-    page?: number;
-    limit?: number;
-    filter?: FilterLike<["id", "note_type", "updated_at"], ["id", "note_type"], ["updated_at"], never, never>;
-    order?: Order<["updated_at", "id"]>;
-  }): Promise<ResponseGetNotesByEntityId> {
+  getNotesByEntityId(
+    entity_id: number,
+    entity_type: NoteEntityType,
+    params?: {
+      with?: With<["is_pinned"]>;
+      page?: number;
+      limit?: number;
+      filter?: FilterLike<["id", "note_type", "updated_at"], ["id", "note_type"], ["updated_at"], never, never>;
+      order?: Order<["updated_at", "id"]>;
+    },
+  ): Promise<ResponseGetNotesByEntityId> {
     return this.rest.get<ResponseGetNotesByEntityId>({
       url: `/api/v4/${entity_type}/${entity_id}/notes`,
       query: query(params),
@@ -65,10 +72,7 @@ export class NoteApi extends Endpoint {
   }
 
   /** Метод позволяет добавлять примечания в аккаунт пакетно. */
-  addNotes(
-    entity_type: NoteEntityType,
-    notes: RequestAddNote[],
-  ): Promise<ResponseAddNotes> {
+  addNotes(entity_type: NoteEntityType, notes: RequestAddNote[]): Promise<ResponseAddNotes> {
     return this.rest.post<ResponseAddNotes>({
       url: `/api/v4/${entity_type}/notes`,
       payload: notes as JSONValue,
@@ -76,10 +80,7 @@ export class NoteApi extends Endpoint {
   }
 
   /** Метод позволяет редактировать примечания пакетно. */
-  updateNotes(
-    entity_type: NoteEntityType,
-    notes: RequestUpdateNote[],
-  ): Promise<ResponseUpdateNotes> {
+  updateNotes(entity_type: NoteEntityType, notes: RequestUpdateNote[]): Promise<ResponseUpdateNotes> {
     return this.rest.patch<ResponseUpdateNotes>({
       url: `/api/v4/${entity_type}/notes`,
       payload: notes as JSONValue,

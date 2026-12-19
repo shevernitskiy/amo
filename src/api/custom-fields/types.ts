@@ -1,11 +1,14 @@
-import type { DeepPartial, Links, Page, PageCount, RequestId, Total } from "../../typings/utility.ts";
 import type { CustomFieldsValue, CustomFieldsValueGroup } from "../../typings/entities.ts";
+import type { DeepPartial, Links, Page, PageCount, RequestId, Total } from "../../typings/utility.ts";
 
-export type ResponseGetCustomFields = Total & Page & PageCount & Links & {
-  _embedded: {
-    custom_fields: ResponseGetCustomFieldById[];
+export type ResponseGetCustomFields = Total &
+  Page &
+  PageCount &
+  Links & {
+    _embedded: {
+      custom_fields: ResponseGetCustomFieldById[];
+    };
   };
-};
 
 export type ResponseGetCustomFieldById = Links & CustomFieldsValue;
 export type RequestAddCustomField = DeepPartial<CustomFieldsValue>;

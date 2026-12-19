@@ -1,21 +1,23 @@
 import type { Company } from "../../typings/entities.ts";
 import type { Embedded, Links, Page, RequestId } from "../../typings/utility.ts";
 
-export type ResponseGetCompanies = Links & Page & {
-  _embedded: {
-    companies: (Company & Links & {
-      _embedded: Pick<Embedded, "tags" | "contacts" | "customers" | "leads" | "catalog_elements">;
-    })[];
+export type ResponseGetCompanies = Links &
+  Page & {
+    _embedded: {
+      companies: (Company &
+        Links & {
+          _embedded: Pick<Embedded, "tags" | "contacts" | "customers" | "leads" | "catalog_elements">;
+        })[];
+    };
   };
-};
 
-export type ResponseGetCompanyById = Links & Company & {
-  _embedded: Pick<Embedded, "tags" | "contacts" | "customers" | "leads" | "catalog_elements">;
-};
+export type ResponseGetCompanyById = Links &
+  Company & {
+    _embedded: Pick<Embedded, "tags" | "contacts" | "customers" | "leads" | "catalog_elements">;
+  };
 
-export type RequestAddCompany =
-  & RequestId
-  & Partial<
+export type RequestAddCompany = RequestId &
+  Partial<
     Pick<Company, "name" | "responsible_user_id" | "created_by" | "updated_by" | "custom_fields_values"> & {
       _embedded?: {
         tags?: {

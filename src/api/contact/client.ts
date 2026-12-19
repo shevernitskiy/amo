@@ -1,3 +1,6 @@
+import { Endpoint } from "../../core/endpoint.ts";
+import type { FilterLike } from "../../helpers/filter.ts";
+import { query } from "../../helpers/query.ts";
 import type { JSONValue, Order, With } from "../../typings/utility.ts";
 import type {
   RequestAddContact,
@@ -11,9 +14,6 @@ import type {
   ResponseUpdateContact,
   ResponseUpdateContacts,
 } from "./types.ts";
-import { Endpoint } from "../../core/endpoint.ts";
-import type { FilterLike } from "../../helpers/filter.ts";
-import { query } from "../../helpers/query.ts";
 
 export class ContactApi extends Endpoint {
   /** Метод позволяет получить список контактов в аккаунте. */
@@ -38,9 +38,12 @@ export class ContactApi extends Endpoint {
   }
 
   /** Метод позволяет получить данные конкретного контакта по ID. */
-  getContactById(id: number, params?: {
-    with?: With<["catalog_elements", "leads", "customers"]>;
-  }): Promise<ResponseGetContactById> {
+  getContactById(
+    id: number,
+    params?: {
+      with?: With<["catalog_elements", "leads", "customers"]>;
+    },
+  ): Promise<ResponseGetContactById> {
     return this.rest.get<ResponseGetContactById>({
       url: `/api/v4/contacts/${id}`,
       query: query(params),
@@ -80,10 +83,7 @@ export class ContactApi extends Endpoint {
   }
 
   /** Метод позволяет получить список чатов, которые относятся к контактам. Или список контактов к которым привязан чат. Если чат относится к неразобранному, метод вернет id контакта в этом неразобранном. */
-  getContactToChat(params: {
-    chat_id?: string[];
-    contact_id?: number[];
-  }): Promise<ResponseGetContactToChat> {
+  getContactToChat(params: { chat_id?: string[]; contact_id?: number[] }): Promise<ResponseGetContactToChat> {
     return this.rest.get<ResponseGetContactToChat>({
       url: "/api/v4/contacts/chats",
       query: query(params),

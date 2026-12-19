@@ -1,11 +1,12 @@
-import type { Links, Page, RequestId } from "../../typings/utility.ts";
 import type { Task } from "../../typings/entities.ts";
+import type { Links, Page, RequestId } from "../../typings/utility.ts";
 
-export type ResponseGetTasks = Page & Links & {
-  _embedded: {
-    tasks: ResponseGetTaskById[];
+export type ResponseGetTasks = Page &
+  Links & {
+    _embedded: {
+      tasks: ResponseGetTaskById[];
+    };
   };
-};
 
 export type ResponseGetTaskById = Task & Links;
 export type RequestAddTask = Partial<
@@ -24,7 +25,8 @@ export type RequestAddTask = Partial<
     | "updated_by"
     | "created_at"
     | "updated_at"
-  > & RequestId
+  > &
+    RequestId
 >;
 
 export type ResponseAddTasks = Links & {
