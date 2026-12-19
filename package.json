@@ -5,16 +5,26 @@
   "description": "amoCRM API client",
   "license": "MIT",
   "author": "shevernitskiy",
+  "homepage": "https://github.com/shevernitskiy/amo#readme",
+  "bugs": {
+    "url": "https://github.com/shevernitskiy/amo/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/shevernitskiy/amo"
   },
+  "keywords": ["amo", "amoCRM", "api", "client", "library", "wrapper"],
   "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">= 18"
+  },
   "scripts": {
     "start": "bun run ./run.ts",
     "dev": "bun --watch ./run.ts",
     "test": "bun test",
     "check": "bun check",
+    "format": "bun fmt",
     "lint": "bun lint --fix",
     "npm": "bun run ./scripts/build-npm.ts",
     "version": "bun run ./scripts/project-version.ts"
@@ -22,8 +32,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.3",
     "@types/node": "^26.6.5",
-    "linkedom": "^0.18.13",
-    "typescript": "^5.9.0"
+    "linkedom": "^0.18.13"
   },
-  "packageManager": "bun@1.4.3"
+  "packageManager": "bun@1.5.0"
 }

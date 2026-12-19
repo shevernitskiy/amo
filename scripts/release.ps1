@@ -3,7 +3,8 @@ param(
 )
 
 gh release create v$version --generate-notes
-bun run npm $version
+bun run version $version
+bun run npm
 cd npm
 npm publish --access public
 cd..

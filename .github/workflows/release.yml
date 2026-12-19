@@ -48,7 +48,7 @@ jobs:
         run: npx jsr publish
 
       - name: Build npm package
-        run: bun run npm ${{ inputs.version }}
+        run: bun run npm
 
       - name: Publish to npm
         working-directory: npm
